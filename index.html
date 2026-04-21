@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WoodSafe — Certifications</title>
+  <meta name="description"
+    content="WoodSafe hazardous waste containers — independently certified for UN/ADR transport and ISO 23907-1 sharps protection. View and download all certificates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=DM+Serif+Display&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════
+       RESET & TOKENS
+       ═══════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #295d4d;
+      --green-light: #e8f0ed;
+      --bg: #f3f7f6;
+      --white: #ffffff;
+      --text: #1a1a1a;
+      --muted: #556b63;
+      --border: #d0ddd9;
+      --rise-olive: #a3a828;
+      --iso-blue: #003494;
+      --hero-h: 50vh;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════════════
+       LAYER 1 (bottom) — VIDEO
+       Fixed behind everything.
+       ═══════════════════════════════════════ */
+    #video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--hero-h);
+      max-height: 480px;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    #video-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05), rgba(41, 93, 77, 0.34));
+      pointer-events: none;
+    }
+
+    #hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ═══════════════════════════════════════
+       FLOATING TITLE
+       Starts fixed over video, then "docks"
+       to the content sheet and scrolls with it.
+       ═══════════════════════════════════════ */
+    #floating-title {
+      position: fixed;
+      top: calc(var(--hero-h) / 2);
+      left: 0;
+      width: 100%;
+      transform: translateY(-50%);
+      z-index: 50;
+      pointer-events: none;
+      /* needs a defined height so layers can size themselves */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Docked state: locked at the top of the content sheet */
+    #floating-title.docked {
+      position: absolute;
+      top: 0;
+      transform: none;
+    }
+
+    /* Both layers stack on top of each other */
+    .title-layer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.8rem 1.5rem;
+      width: 100%;
+    }
+
+    .title-layer + .title-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+    }
+
+    /* White layer — visible over the video */
+    .title-white h1 {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .title-white p {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+      font-weight: 500;
+      margin-top: 0.45rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Dark layer — visible over the white sheet */
+    .title-dark h1 {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-shadow: none;
+    }
+
+    .title-dark p {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+      font-weight: 500;
+      margin-top: 0.45rem;
+      color: var(--muted);
+    }
+
+    /* ═══════════════════════════════════════
+       SPACER — pushes content below the video
+       ═══════════════════════════════════════ */
+    #hero-spacer {
+      height: var(--hero-h);
+      max-height: 480px;
+    }
+
+    /* ═══════════════════════════════════════
+       CONTENT SHEET
+       Scrolls normally. Covers the video.
+       ═══════════════════════════════════════ */
+    #content-sheet {
+      position: relative;
+      z-index: 10;
+      background: var(--bg);
+      border-radius: 24px 24px 0 0;
+      margin-top: -24px;
+      min-height: 100vh;
+      box-shadow: 0 -6px 32px rgba(41, 93, 77, 0.12);
+    }
+
+    .sheet-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14rem 2rem 2rem;
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION DIVIDER
+       ═══════════════════════════════════════ */
+    .cert-section+.cert-section {
+      margin-top: 3.5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION A — RISE
+       ═══════════════════════════════════════ */
+    .rise-logo-text {
+      display: inline-block;
+      line-height: 0.82;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 900;
+      font-size: clamp(4.5rem, 10vw, 7.5rem);
+      color: var(--text);
+      letter-spacing: -0.04em;
+      position: relative;
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+
+    .rise-logo-text .rise-row {
+      display: block;
+    }
+
+    .rise-dot {
+      display: inline-block;
+      width: 0.18em;
+      height: 0.18em;
+      background: var(--rise-olive);
+      vertical-align: 0.01em;
+      margin-left: 0.02em;
+      margin-right: 0.02em;
+      border-radius: 1px;
+    }
+
+    .rise-quote {
+      position: relative;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--rise-olive);
+      margin-bottom: 2rem;
+      max-width: 640px;
+    }
+
+    .rise-quote strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill {
+      background: var(--green-light);
+      color: var(--green);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    .sub-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 0.5rem;
+    }
+
+    .sub-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .sub-card:hover {
+      box-shadow: 0 8px 24px rgba(41, 93, 77, 0.14);
+      transform: translateY(-3px);
+    }
+
+    .sub-card-id {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .sub-card-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .btn-pdf {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      margin-top: auto;
+      align-self: flex-start;
+      transition: background 0.2s ease, transform 0.2s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-pdf:hover {
+      background: #1e4a3b;
+      transform: scale(1.05);
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION B — ISO
+       ═══════════════════════════════════════ */
+    .iso-logo-text {
+      font-family: 'DM Serif Display', 'Georgia', serif;
+      font-weight: 400;
+      font-size: clamp(4.5rem, 10vw, 7.5rem);
+      color: var(--iso-blue);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      user-select: none;
+      text-align: right;
+    }
+
+    .iso-quote {
+      position: relative;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-right: 1.5rem;
+      border-right: 3px solid var(--iso-blue);
+      text-align: right;
+      margin-bottom: 2rem;
+      margin-left: auto;
+      max-width: 640px;
+    }
+
+    .iso-quote strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .iso-standard-tag {
+      display: inline-block;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--iso-blue);
+      background: rgba(0, 52, 148, 0.07);
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .iso-info {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      text-align: right;
+      line-height: 1.55;
+    }
+
+    /* ═══════════════════════════════════════
+       BENTO GRID
+       ═══════════════════════════════════════ */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 12px;
+    }
+
+    .pdf-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .pdf-card:hover {
+      box-shadow: 0 8px 24px rgba(41, 93, 77, 0.14);
+      transform: translateY(-3px);
+    }
+
+    .pdf-card .card-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .card-size {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .card-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* ═══════════════════════════════════════
+       CTA BANNER
+       ═══════════════════════════════════════ */
+    .cta-banner {
+      background: var(--green);
+      border-radius: 12px;
+      padding: 3rem;
+      margin-top: 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .cta-content {
+      max-width: 580px;
+    }
+
+    .cta-content h2 {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+      color: var(--white);
+    }
+
+    .cta-content p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+    }
+
+    .cta-content a {
+      color: var(--white);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .cta-content a:hover {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      padding: 0.8rem 1.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ═══════════════════════════════════════
+       HEADER WRAPPERS — logo beside quote
+       ═══════════════════════════════════════ */
+    .rise-header {
+      display: flex;
+      align-items: center;
+      gap: 3.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .rise-header .rise-logo-text {
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .rise-header .rise-quote {
+      margin-bottom: 0;
+      max-width: none;
+      flex: 1;
+    }
+
+    .iso-header {
+      display: flex;
+      align-items: center;
+      gap: 3.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .iso-header .iso-logo-text {
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .iso-header .iso-quote {
+      margin-bottom: 0;
+      max-width: none;
+      margin-left: 0;
+      flex: 1;
+    }
+
+    /* ═══════════════════════════════════════
+       MOBILE — max-width 640px
+       ═══════════════════════════════════════ */
+    @media (max-width: 640px) {
+      :root {
+        --hero-h: 40vh;
+      }
+
+      #video-bg {
+        max-height: 320px;
+      }
+
+      #hero-spacer {
+        max-height: 320px;
+      }
+
+      .sheet-inner {
+        padding: 8rem 1.25rem 1.5rem;
+      }
+
+      .sub-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .rise-header,
+      .iso-header {
+        gap: 2.5rem;
+      }
+
+      .rise-header .rise-quote,
+      .iso-header .iso-quote {
+        font-size: clamp(0.62rem, 2.6vw, 0.82rem);
+        line-height: 1.5;
+      }
+
+      .bento-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem 1.5rem;
+        margin-top: 3.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════
+       LAYER 1 — FIXED VIDEO BACKGROUND
+       ═══════════════════════════════════════ -->
+  <div id="video-bg">
+    <video id="hero-video" autoplay muted loop playsinline preload="auto"
+      aria-label="WoodSafe fibre strength testing footage">
+      <source src="assets/Fibertest.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SPACER — so content starts below the video
+       ═══════════════════════════════════════ -->
+  <div id="hero-spacer"></div>
+
+  <!-- ═══════════════════════════════════════
+       CONTENT SHEET (scrolls up, covers video)
+       ═══════════════════════════════════════ -->
+  <main id="content-sheet">
+
+    <!-- Title: starts fixed over video, docks here -->
+    <div id="floating-title">
+      <!-- White layer: shown over the video area -->
+      <div class="title-layer title-white">
+        <h1>Certifications</h1>
+        <p>All WoodSafe containers are independently tested and approved.</p>
+      </div>
+      <!-- Dark layer: shown over the white sheet area -->
+      <div class="title-layer title-dark" aria-hidden="true">
+        <h1>Certifications</h1>
+        <p>All WoodSafe containers are independently tested and approved.</p>
+      </div>
+    </div>
+
+    <div class="sheet-inner">
+
+      <!-- ── Section A: RISE UN/ADR ── -->
+      <section class="cert-section" id="section-rise">
+        <div class="rise-header">
+          <div class="rise-logo-text" aria-label="RISE Research Institutes of Sweden">
+            <span class="rise-row">RI<span class="rise-dot"></span></span>
+            <span class="rise-row">SE</span>
+          </div>
+
+          <blockquote class="rise-quote">
+            <strong>RISE — Research Institutes of Sweden</strong> is a state‑owned research institute that provides
+            independent testing, certification, and inspection. WoodSafe containers hold a <strong>UN/ADR
+              type‑approval</strong> issued by RISE, authorising transport of Class 6.2 infectious substances by road,
+            rail, sea, and air.
+          </blockquote>
+        </div>
+
+        <h2
+          style="font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:1.15rem;color:var(--green);margin-bottom:0.75rem;">
+          UN/ADR Certificates</h2>
+
+        <div class="pills">
+          <span class="pill">UN 3291 Approved</span>
+          <span class="pill">ADR · RID · IMDG · ICAO</span>
+          <span class="pill">Issued by RISE, Sweden</span>
+        </div>
+
+        <div class="sub-cards">
+          <div class="sub-card">
+            <span class="sub-card-id">C900694</span>
+            <span class="sub-card-meta">Sizes 0.5 L, 2 L, 3 L<br>Valid to 30 Jul 2027</span>
+            <a class="btn-pdf" href="pdfs/RISE_UN_ADR_Certificate_C900694_WoodSafe_05_2_3L_EN.pdf" target="_blank"
+              rel="noopener noreferrer">Open PDF →</a>
+          </div>
+          <div class="sub-card">
+            <span class="sub-card-id">C900879</span>
+            <span class="sub-card-meta">Sizes 6 L, 12 L, 25 L, 50 L<br>Valid to 8 May 2028</span>
+            <a class="btn-pdf" href="pdfs/RISE_UN_ADR_Certificate_C900879_WoodSafe_6-50L_-EN.pdf" target="_blank"
+              rel="noopener noreferrer">Open PDF →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Section B: ISO 23907‑1:2019 ── -->
+      <section class="cert-section" id="section-iso">
+        <div class="iso-header">
+          <blockquote class="iso-quote">
+            The <strong>International Organization for Standardization</strong> develops globally recognised standards.
+            WoodSafe containers comply with <strong>SS‑EN ISO 23907‑1:2019</strong> — the standard for single‑use sharps
+            containers designed to prevent needle‑stick injuries. All seven sizes were independently tested by
+            Mälarplast
+            AB between 2021 and 2023.
+          </blockquote>
+
+          <div class="iso-logo-text" aria-label="International Organization for Standardization">ISO</div>
+        </div>
+
+        <div style="text-align:right;">
+          <span class="iso-standard-tag">SS-EN ISO 23907-1:2019</span>
+        </div>
+        <p class="iso-info">Single-use sharps injury protection · All sizes tested by Mälarplast AB · 2021–2023</p>
+
+        <div class="bento-grid">
+          <!-- 0.5 L -->
+          <div class="pdf-card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <span class="card-size">0.5 L</span>
+            <span class="card-sub">Art. 779254</span>
+            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_05L.pdf" target="_blank"
+              rel="noopener noreferrer">Open PDF →</a>
+          </div>
+          <!-- 2 L -->
+          <div class="pdf-card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <span class="card-size">2 L</span>
+            <span class="card-sub">Art. 779266</span>
+            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_2L.pdf" target="_blank"
+              rel="noopener noreferrer">Open PDF →</a>
+          </div>
+          <!-- 3 L -->
+          <div class="pdf-card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <span class="card-size">3 L</span>
+            <span class="card-sub">Art. 779277</span>
+            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_3L.pdf" target="_blank"
+              rel="noopener noreferrer">Open PDF →</a>
+          </div>
+          <!-- 6 L -->
+          <div class="pdf-card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <span class="card-size">6 L</span>
+            <span class="card-sub">Art. 1060120</span>
+            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_6L_rev_02.pdf" target="_blank"
+              rel="noopener noreferrer">Open PDF →</a>
+          </div>
+          <!-- 12 L -->
+          <div class="pdf-card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <span class="card-size">12 L</span>
+            <span class="card-sub">Art. 1120120</span>
+            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_12L.pdf" target="_blank"
+              rel="noopener noreferrer">Open PDF →</a>
+          </div>
+          <!-- 25 L -->
+          <div class="pdf-card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <span class="card-size">25 L</span>
+            <span class="card-sub">Art. 1250120</span>
+            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_25L.pdf" target="_blank"
+              rel="noopener noreferrer">Open PDF →</a>
+          </div>
+          <!-- 50 L -->
+          <div class="pdf-card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <span class="card-size">50 L</span>
+            <span class="card-sub">Art. 1500120</span>
+            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_50L.pdf" target="_blank"
+              rel="noopener noreferrer">Open PDF →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CTA BANNER ── -->
+      <section class="cta-banner" id="section-cta">
+        <div class="cta-content">
+          <h2>Have questions?</h2>
+          <p>For technical and safety documentation, visit our <a href="#">FAQ page</a> or contact our team.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1rem; flex-shrink: 0; min-width: max-content;">
+          <a href="#" class="btn-outline" style="text-align: center;">Visit our FAQ →</a>
+          <a href="#" class="btn-outline" style="text-align: center;">Contact WoodSafe Team →</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       SCRIPTS
+       ═══════════════════════════════════════ -->
+  <script>
+    var floatingTitle = document.getElementById('floating-title');
+    var contentSheet  = document.getElementById('content-sheet');
+    var layerWhite    = floatingTitle.querySelector('.title-white');
+    var layerDark     = floatingTitle.querySelector('.title-dark');
+
+    function getFixedCenter() {
+      var heroH = Math.min(window.innerHeight * 0.5, 480);
+      return heroH / 2;
+    }
+
+    function onScroll() {
+      var sheetRect    = contentSheet.getBoundingClientRect();
+      var titleRect    = floatingTitle.getBoundingClientRect();
+      var titleH       = titleRect.height;
+      var fixedCenter  = getFixedCenter();
+      var dockThreshold = fixedCenter - titleH / 2;
+
+      /* ── Docking ── */
+      if (sheetRect.top <= dockThreshold) {
+        floatingTitle.classList.add('docked');
+      } else {
+        floatingTitle.classList.remove('docked');
+      }
+
+      /* ── Split-text clipping ──
+         sheetRect.top is where the white sheet enters the viewport.
+         titleRect.top  is the top of the floating title.
+         'splitY' is how many px from the title's top the boundary sits. */
+      var splitY = sheetRect.top - titleRect.top;
+
+      if (splitY <= 0) {
+        /* Sheet fully above title top — entire title is dark */
+        layerWhite.style.clipPath = 'inset(0 0 100% 0)';
+        layerDark.style.clipPath  = 'inset(0 0 0 0)';
+      } else if (splitY >= titleH) {
+        /* Sheet fully below title bottom — entire title is white */
+        layerWhite.style.clipPath = 'inset(0 0 0 0)';
+        layerDark.style.clipPath  = 'inset(100% 0 0 0)';
+      } else {
+        /* Sheet cuts through the title — split at splitY px from top */
+        var pctFromTop    = (splitY / titleH * 100).toFixed(3);
+        var pctFromBottom = (100 - splitY / titleH * 100).toFixed(3);
+        /* White: show top portion (above sheet boundary) */
+        layerWhite.style.clipPath = 'inset(0 0 ' + pctFromBottom + '% 0)';
+        /* Dark: show bottom portion (below sheet boundary) */
+        layerDark.style.clipPath  = 'inset(' + pctFromTop + '% 0 0 0)';
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+
+</html>

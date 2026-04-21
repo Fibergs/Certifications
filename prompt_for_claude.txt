@@ -1,0 +1,122 @@
+You are building a certification page for WoodSafe (FrostGreen AB). Output a single self-contained index.html with all CSS in a <style> block and all JS in a <script> at the bottom. No frameworks, no CDN, no build steps. Works at file:// protocol. Mobile-responsive, breakpoint at 640px.
+
+─── BRAND TOKENS ───
+--green: #295d4d | --green-light: #e8f0ed | --bg: #f3f7f6
+--white: #ffffff | --text: #1a1a1a | --muted: #556b63 | --border: #d0ddd9
+Fonts: Montserrat (headers, 500/600/700) + Raleway (body, 400/500)
+Import from Google Fonts. Fallback: system-ui, sans-serif.
+
+─── FILE REFERENCES ───
+Videos: assets/lab2.mov, assets/Fibertest.mov, assets/granulat.mov
+Images: assets/rise_logo.png, assets/ISO_english_logo.svg.png
+PDFs folder: pdfs/ (filenames listed in BENTO CARD section below)
+
+─── PAGE STRUCTURE ───
+1. <section id="hero"> — sticky video hero
+2. <main id="content-sheet"> — white sheet that slides over the video
+   └── <div id="sticky-bar"> — compact title, appears after hero scrolls away
+   └── Section A: RISE UN/ADR
+   └── Section B: SS-EN ISO 23907-1:2019
+   └── Section C: RISE certificate PDFs (inside Bento)
+3. <footer>
+
+─── HERO SECTION ───
+#hero: position relative, height 50vh, max-height 480px, overflow visible.
+.hero-video-wrap: position sticky, top 0, width 100%, height 50vh, max-height 480px, overflow hidden, z-index 0.
+#hero-video: width 100%, height 100%, object-fit cover, display block, transition opacity 0.8s ease.
+  Attributes: autoplay muted loop playsinline preload="metadata"
+  aria-label="WoodSafe laboratory and material testing footage"
+  Fallback text: "Your browser does not support HTML5 video."
+
+.hero-title: position absolute, inset 0, flex column, align+justify center, text-align center, padding 0 1.5rem, z-index 2, pointer-events none.
+  ::before pseudo: soft gradient rgba(0,0,0,0.05) to rgba(41,93,77,0.28), z-index -1.
+  h1: color #fff, font clamp(1.6rem,4vw,2.8rem), Montserrat 700, text-shadow 0 2px 16px rgba(0,0,0,0.45). Text: "Certifications & Compliance"
+  p: color rgba(255,255,255,0.72), Raleway. Text: "Independently tested and approved — every size."
+
+Mobile (max-width 640px): hero height 40vh, max-height 320px.
+
+─── WHITE SHEET SLIDE-OVER ───
+#content-sheet: position relative, z-index 10, background #f3f7f6, border-radius 20px 20px 0 0, margin-top -44px, min-height 100vh, box-shadow 0 -4px 24px rgba(41,93,77,0.10).
+
+─── STICKY BAR ───
+#sticky-bar: position sticky, top 0, z-index 30, background #295d4d, color #fff, Montserrat 700, font-size 0.7rem, letter-spacing 0.1em, uppercase, padding 11px 2rem, border-radius 20px 20px 0 0. Hidden by default (opacity 0, transform translateY(-100%), transition 0.35s ease). Add class "visible" to show (opacity 1, transform none).
+Text: "Certifications & Compliance"
+
+─── SCROLL JS ───
+const hero = document.getElementById('hero');
+const heroTitle = document.querySelector('.hero-title');
+const stickyBar = document.getElementById('sticky-bar');
+function onScroll() {
+  const heroBottom = hero.getBoundingClientRect().bottom;
+  const progress = Math.max(0, Math.min(1, 1 - heroBottom / hero.offsetHeight));
+  heroTitle.style.opacity = Math.max(0, 1 - progress * 2.2);
+  heroTitle.style.transform = `translateY(${progress * -28}px) scale(${1 - progress * 0.05})`;
+  stickyBar.classList.toggle('visible', heroBottom < 56);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+─── VIDEO SWITCHER JS ───
+const videoEl = document.getElementById('hero-video');
+const videos = ['assets/lab2.mov', 'assets/Fibertest.mov', 'assets/granulat.mov'];
+let current = 0;
+setInterval(() => {
+  current = (current + 1) % videos.length;
+  videoEl.style.opacity = '0';
+  setTimeout(() => {
+    videoEl.src = videos[current];
+    videoEl.play().catch(() => {});
+    videoEl.style.opacity = '1';
+  }, 800);
+}, 8000);
+
+─── SECTION A: RISE UN/ADR ───
+Layout: Two-column layout on desktop (stacked on mobile).
+Left Column (Logo Area): Instead of decorative text, use an <img> tag referencing `assets/rise_logo.png`. Pin it to the top-left corner. Make it big and dominant enough to cover the space effectively (e.g., large max-width, bold presence). **Do not** use an additional text heading for this column since the logo alone serves as the big, bold section header.
+Right Column foreground:
+  - 3 keyword pills (bg #e8f0ed, color #295d4d, border-radius 20px, font-size 0.7rem, padding 4px 12px): "UN 3291 Approved" | "ADR · RID · IMDG · ICAO" | "Issued by RISE, Sweden"
+  - Sentence: "Certified for road, rail, sea and air transport of dangerous goods."
+  - Two sub-cards side by side (white bg, 1px border #d0ddd9, border-radius 12px, padding 1rem):
+      Card 1 — C900694: sizes 0.5L, 2L, 3L · Valid to 30 Jul 2027 · "Open PDF →" button → pdfs/RISE_UN_ADR_Certificate_C900694_WoodSafe_05_2_3L_EN.pdf
+      Card 2 — C900879: sizes 6L, 12L, 25L, 50L · Valid to 8 May 2028 · "Open PDF →" button → pdfs/RISE_UN_ADR_Certificate_C900879_WoodSafe_6-50L_-EN.pdf
+
+─── SECTION B: ISO 23907-1:2019 ───
+Layout Concept: Mirror Section A dynamically. 
+Section B header: Use `assets/ISO_english_logo.svg.png` as a massive, bold element. Position it towards the opposite direction (e.g., floating or anchored top-right in relation to the section container) to balance out the RISE logo earlier.
+Ensure the logo is large and visually commanding. No "Sharps container compliance" text heading is needed as the ISO logo serves this exact purpose.
+Subheading (below grid or next to it): "SS-EN ISO 23907-1:2019 · Single-use sharps injury protection · All sizes tested by Mälarplast AB · 2021–2023"
+Bento grid: display grid, grid-template-columns repeat(auto-fill, minmax(148px,1fr)), gap 12px.
+
+─── PDF BENTO CARD SPEC ───
+.pdf-card: white bg, 1px solid #d0ddd9, border-radius 12px, padding 1.1rem 1rem, flex column, gap 8px.
+Hover: box-shadow 0 6px 18px rgba(41,93,77,0.13), translateY(-2px).
+Contents:
+  - Inline SVG document icon, 28x28, color #295d4d
+  - .card-size: Montserrat 700, 1.1rem, color #1a1a1a
+  - .card-sub: 0.7rem, color #556b63 (article number)
+  - .card-btn: bg #295d4d, color #fff, 0.68rem, font-weight 600, padding 5px 11px, border-radius 20px, margin-top auto, align-self flex-start. Opens PDF target="_blank" rel="noopener noreferrer"
+
+PDF filename map:
+0.5L  → pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_05L.pdf    | Art. 779254
+2L    → pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_2L.pdf     | Art. 779266
+3L    → pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_3L.pdf     | Art. 779277
+6L    → pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_6L_rev_02.pdf | Art. 1060120
+12L   → pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_12L.pdf    | Art. 1120120
+25L   → pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_25L.pdf    | Art. 1250120
+50L   → pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_50L.pdf    | Art. 1500120
+
+─── FOOTER ───
+Background #295d4d, color rgba(255,255,255,0.65), font-size 0.75rem, text-align center, padding 2rem.
+Lines: "Manufactured by Mälarplast AB, Eskilstuna, Sweden." | "Certified ISO 9001 (Quality) & ISO 14001 (Environment)." | "Owner: FrostPharma AB, Berga Backe 2, 182 53 Danderyd, Sweden."
+
+─── HARD CONSTRAINTS ───
+- Video max height: 50vh desktop / 40vh mobile. Never full screen.
+- Use position:sticky for video, never position:fixed.
+- No controls, no sound, no dark full-bleed overlay.
+- No marketing copy, no CO₂ figures, no FAQ/accordion.
+- All PDF links: target="_blank" rel="noopener noreferrer".
+- .hero-title must have pointer-events:none.
+- Scroll listener must use { passive: true }.
+- Wrap videoEl.play() in .catch(()=>{}).
+- Semantic HTML: main, section, correct h1/h2/h3 hierarchy.
+- Contrast ratio ≥ 4.5:1 for all body text.
