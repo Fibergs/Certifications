@@ -4,9 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>WoodSafe — Certifications</title>
   <meta name="description"
-    content="WoodSafe hazardous waste containers — independently certified for UN/ADR transport and ISO 23907-1 sharps protection. View and download all certificates.">
+    content="WoodSafe environmentally friendly hazardous waste containers — UN/ADR certified, ISO 23907‑1:2019 compliant, ACT eco-label approved. Forest-residual biocomposite sharps bins and suitable for medical, laboratory and cleanroom settings, independently verified across all 7 sizes.">
+  <meta name="keywords"
+    content="WoodSafe certifications, environmentally friendly hazardous waste containers, biobased hazardous waste containers, biocomposite waste containers, medical hazardous waste containers, clinical risk waste containers, laboratory hazardous waste containers, cleanroom waste containers, cleanroom sharps bins, laboratory sharps bins certified, UN ADR sharps bin approval, ISO 23907-1 sharps container, ACT eco-label medical laboratory products, autoclave tested sharps bins, C900694 C900879 UN approval, WoodSafe UN3291 certified, ADR Class 6.2 packaging, eco-friendly medical waste bins, biobased clinical sharps bins">
+  <link rel="canonical" href="https://woodsafe.green/woodsafe-certifikat/">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="WoodSafe Certifications — UN/ADR, ISO 23907‑1 &amp; ACT Eco‑Label">
+  <meta property="og:description"
+    content="WoodSafe environmentally friendly hazardous waste containers hold UN/ADR (C900694 &amp; C900879), ISO 23907‑1:2019 and ACT eco-label certifications — biobased biocomposite bins for medical, clinical, laboratory and cleanroom use, verified across all 7 sizes.">
+  <meta property="og:url" content="https://woodsafe.green/woodsafe-certifikat/">
+  <meta property="og:site_name" content="WoodSafe">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WoodSafe Certifications — UN/ADR, ISO 23907‑1 &amp; ACT Eco‑Label">
+  <meta name="twitter:description"
+    content="Certified environmentally friendly hazardous waste containers for medical, clinical, laboratory and cleanroom settings — UN/ADR, ISO 23907‑1:2019 and ACT eco-label verified. Biobased biocomposite, all 7 sizes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -25,15 +42,17 @@
     }
 
     :root {
-      --green: #295d4d;
+      --green: #2F6B57;
       --green-light: #e8f0ed;
       --bg: #f3f7f6;
       --white: #ffffff;
       --text: #1a1a1a;
       --muted: #556b63;
       --border: #d0ddd9;
-      --rise-olive: #a3a828;
-      --iso-blue: #003494;
+      --rise-olive: #009EDB;
+      --iso-blue: #0054A6;
+      --act-green: #05945f;
+      --auto-red: #7faf9b;
       --hero-h: 50vh;
     }
 
@@ -119,7 +138,7 @@
       width: 100%;
     }
 
-    .title-layer + .title-layer {
+    .title-layer+.title-layer {
       position: absolute;
       top: 0;
       left: 0;
@@ -283,11 +302,31 @@
       flex-direction: column;
       gap: 8px;
       transition: box-shadow 0.3s ease, transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
     }
 
     .sub-card:hover {
       box-shadow: 0 8px 24px rgba(41, 93, 77, 0.14);
       transform: translateY(-3px);
+    }
+
+    .sub-card>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .sub-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/rise_logo.png');
+      background-size: 60%;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .sub-card-id {
@@ -328,8 +367,8 @@
        SECTION B — ISO
        ═══════════════════════════════════════ */
     .iso-logo-text {
-      font-family: 'DM Serif Display', 'Georgia', serif;
-      font-weight: 400;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 800;
       font-size: clamp(4.5rem, 10vw, 7.5rem);
       color: var(--iso-blue);
       letter-spacing: 0.02em;
@@ -381,6 +420,95 @@
     }
 
     /* ═══════════════════════════════════════
+       SECTION C — ACT (MyGreenLab)
+       ═══════════════════════════════════════ */
+    #section-act {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .act-bg-watermark {
+      position: absolute;
+      top: 50%;
+      right: -5%;
+      transform: translateY(-50%);
+      width: clamp(320px, 50vw, 520px);
+      height: auto;
+      opacity: 0.045;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    #section-act>*:not(.act-bg-watermark) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .act-logo-text {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(4.5rem, 10vw, 7.5rem);
+      color: var(--act-green);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-bottom: 0;
+      user-select: none;
+    }
+
+    .act-quote {
+      position: relative;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--act-green);
+      margin-bottom: 2rem;
+      max-width: 640px;
+    }
+
+    .act-quote strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .act-standard-tag {
+      display: inline-block;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--act-green);
+      background: rgba(0, 135, 90, 0.07);
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .act-info {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.55;
+    }
+
+    .act-header {
+      display: flex;
+      align-items: center;
+      gap: 3.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .act-header .act-quote {
+      margin-bottom: 0;
+      max-width: none;
+      flex: 1;
+    }
+
+    /* ═══════════════════════════════════════
        BENTO GRID
        ═══════════════════════════════════════ */
     .bento-grid {
@@ -398,11 +526,38 @@
       flex-direction: column;
       gap: 8px;
       transition: box-shadow 0.3s ease, transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
     }
 
     .pdf-card:hover {
       box-shadow: 0 8px 24px rgba(41, 93, 77, 0.14);
       transform: translateY(-3px);
+    }
+
+    .pdf-card>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pdf-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-size: 65%;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #section-iso .pdf-card::after {
+      background-image: url('assets/ISO_english_logo.svg.png');
+    }
+
+    #section-act .pdf-card::after {
+      background-image: url('assets/ACT Logo.png');
     }
 
     .pdf-card .card-icon svg {
@@ -420,6 +575,166 @@
     .card-sub {
       font-size: 0.7rem;
       color: var(--muted);
+    }
+
+    .cert-hero-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 2.5rem;
+    }
+
+    .cert-hero-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cert-hero-box[data-accent="rise"] {
+      border-left: 3px solid var(--rise-olive);
+    }
+
+    .cert-hero-box[data-accent="iso"] {
+      border-left: 3px solid var(--iso-blue);
+    }
+
+    .cert-hero-box[data-accent="act"] {
+      border-left: 3px solid var(--act-green);
+    }
+
+    .cert-hero-box[data-accent="auto"] {
+      border-left: 3px solid var(--auto-red);
+    }
+
+    .cert-hero-title {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .cert-hero-sub {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .cert-hero-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       PDF COLLAPSIBLE TOGGLE
+       ═══════════════════════════════════════ */
+    .pdf-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      cursor: pointer;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1.1rem;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      user-select: none;
+      transition: background 0.2s, border-color 0.2s;
+      text-align: left;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .pdf-toggle:hover {
+      background: var(--green-light);
+    }
+
+    .pdf-toggle.open {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .toggle-count {
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      background: var(--green-light);
+      color: var(--green);
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .pdf-toggle.open .toggle-count {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .toggle-chevron {
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform 0.3s ease;
+    }
+
+    .pdf-toggle.open .toggle-chevron {
+      transform: rotate(180deg);
+    }
+
+    .pdf-toggle[data-accent="rise"] {
+      border-left: 3px solid var(--rise-olive);
+    }
+
+    .pdf-toggle[data-accent="iso"] {
+      border-left: 3px solid var(--iso-blue);
+    }
+
+    .pdf-toggle[data-accent="act"] {
+      border-left: 3px solid var(--act-green);
+    }
+
+    .pdf-collapsible {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.45s ease;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .pdf-collapsible.expanded {
+      max-height: 4000px;
+    }
+
+    .pdf-collapsible[data-accent="rise"] {
+      border-left: 3px solid var(--rise-olive);
+    }
+
+    .pdf-collapsible[data-accent="iso"] {
+      border-left: 3px solid var(--iso-blue);
+    }
+
+    .pdf-collapsible[data-accent="act"] {
+      border-left: 3px solid var(--act-green);
+    }
+
+    .pdf-collapsible-inner {
+      padding: 1.1rem 1rem 1rem;
     }
 
     /* ═══════════════════════════════════════
@@ -524,6 +839,206 @@
     }
 
     /* ═══════════════════════════════════════
+       ADR TEXT LOGO
+       ═══════════════════════════════════════ */
+    .adr-logo-text {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(4.5rem, 10vw, 7.5rem);
+      color: var(--rise-olive);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-bottom: 0;
+      user-select: none;
+    }
+
+    /* ═══════════════════════════════════════
+       HINT BOX
+       ═══════════════════════════════════════ */
+    .hint-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.5rem 1.25rem 1.2rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .hint-box--rise {
+      border-left: 4px solid var(--rise-olive);
+    }
+
+    .hint-box--iso {
+      border-left: 4px solid var(--iso-blue);
+    }
+
+    .hint-box--act {
+      border-left: 4px solid var(--act-green);
+    }
+
+    .hint-box-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hint-box--rise .hint-box-icon {
+      background: rgba(21, 169, 226, 0.10);
+    }
+
+    .hint-box--iso .hint-box-icon {
+      background: rgba(29, 130, 171, 0.08);
+    }
+
+    .hint-box--act .hint-box-icon {
+      background: rgba(38, 92, 77, 0.08);
+    }
+
+    .hint-box-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hint-box-title {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .hint-box-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+      font-size: 0.76rem;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+    }
+
+    .hint-box-list li {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .hint-box-list li::before {
+      content: '–';
+      flex-shrink: 0;
+      opacity: 0.4;
+    }
+
+    .hint-box-list strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .hint-box-cta {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 0.73rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.72rem;
+      line-height: 1.5;
+    }
+
+    .hint-box-cta a {
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .hint-box--rise .hint-box-cta a {
+      color: var(--rise-olive);
+    }
+
+    .hint-box--iso .hint-box-cta a {
+      color: var(--iso-blue);
+    }
+
+    .hint-box--act .hint-box-cta a {
+      color: var(--act-green);
+    }
+
+    .hint-box-cta a:hover {
+      text-decoration: underline;
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION D — AUTOCLAVE
+       ═══════════════════════════════════════ */
+    .auto-header {
+      display: flex;
+      align-items: center;
+      gap: 3.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .auto-logo-text {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      color: var(--auto-red);
+      letter-spacing: -0.03em;
+      line-height: 0.88;
+      flex-shrink: 0;
+      margin-bottom: 0;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auto-header .auto-quote {
+      margin-bottom: 0;
+      max-width: none;
+      flex: 1;
+    }
+
+    .auto-quote {
+      position: relative;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-right: 1.5rem;
+      border-right: 3px solid var(--auto-red);
+      text-align: right;
+      margin-bottom: 2rem;
+      margin-left: auto;
+      max-width: 640px;
+    }
+
+    .auto-logo-text {
+      text-align: right;
+    }
+
+    .auto-quote strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .hint-box--auto {
+      border-left: 4px solid var(--auto-red);
+    }
+
+    .hint-box--auto .hint-box-icon {
+      background: rgba(127, 175, 155, 0.12);
+    }
+
+    .hint-box--auto .hint-box-cta a {
+      color: var(--auto-red);
+    }
+
+    /* ═══════════════════════════════════════
        MOBILE — max-width 640px
        ═══════════════════════════════════════ */
     @media (max-width: 640px) {
@@ -548,12 +1063,16 @@
       }
 
       .rise-header,
-      .iso-header {
+      .iso-header,
+      .act-header,
+      .auto-header {
         gap: 2.5rem;
       }
 
       .rise-header .rise-quote,
-      .iso-header .iso-quote {
+      .iso-header .iso-quote,
+      .act-header .act-quote,
+      .auto-header .auto-quote {
         font-size: clamp(0.62rem, 2.6vw, 0.82rem);
         line-height: 1.5;
       }
@@ -580,7 +1099,7 @@
   <div id="video-bg">
     <video id="hero-video" autoplay muted loop playsinline preload="auto"
       aria-label="WoodSafe fibre strength testing footage">
-      <source src="assets/Fibertest.mp4" type="video/mp4">
+      <source src="assets/Certification.mp4" type="video/mp4">
       Your browser does not support HTML5 video.
     </video>
   </div>
@@ -611,44 +1130,53 @@
 
     <div class="sheet-inner">
 
+      <div class="cert-hero-row">
+        <div class="cert-hero-box" data-accent="rise">
+          <span class="cert-hero-title">UN/ADR Approval</span>
+          <span class="cert-hero-sub">Suitable for the carriage of dangerous goods</span>
+        </div>
+        <div class="cert-hero-box" data-accent="iso">
+          <span class="cert-hero-title">ISO 23907‑1:2019</span>
+          <span class="cert-hero-sub">Proven against sharps injury protection</span>
+        </div>
+        <div class="cert-hero-box" data-accent="act">
+          <span class="cert-hero-title">ACT Certification</span>
+          <span class="cert-hero-sub">Recognized environmental performance </span>
+        </div>
+        <div class="cert-hero-box" data-accent="auto">
+          <span class="cert-hero-title">Autoclave</span>
+          <span class="cert-hero-sub">Resistant to moist heat sterilization</span>
+        </div>
+      </div>
+
       <!-- ── Section A: RISE UN/ADR ── -->
       <section class="cert-section" id="section-rise">
         <div class="rise-header">
-          <div class="rise-logo-text" aria-label="RISE Research Institutes of Sweden">
-            <span class="rise-row">RI<span class="rise-dot"></span></span>
-            <span class="rise-row">SE</span>
-          </div>
+          <div class="adr-logo-text" aria-label="UN/ADR Type-Approval">ADR</div>
 
           <blockquote class="rise-quote">
-            <strong>RISE — Research Institutes of Sweden</strong> is a state‑owned research institute that provides
-            independent testing, certification, and inspection. WoodSafe containers hold a <strong>UN/ADR
-              type‑approval</strong> issued by RISE, authorising transport of Class 6.2 infectious substances by road,
-            rail, sea, and air.
+            WoodSafe containers hold an independently issued <strong>UN/ADR type‑approval</strong>, authorising
+            transport of Class 6.2 infectious substances by road, rail, sea, and air.
           </blockquote>
         </div>
 
-        <h2
-          style="font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:1.15rem;color:var(--green);margin-bottom:0.75rem;">
-          UN/ADR Certificates</h2>
-
-        <div class="pills">
-          <span class="pill">UN 3291 Approved</span>
-          <span class="pill">ADR · RID · IMDG · ICAO</span>
-          <span class="pill">Issued by RISE, Sweden</span>
-        </div>
-
-        <div class="sub-cards">
-          <div class="sub-card">
-            <span class="sub-card-id">C900694</span>
-            <span class="sub-card-meta">Sizes 0.5 L, 2 L, 3 L<br>Valid to 30 Jul 2027</span>
-            <a class="btn-pdf" href="pdfs/RISE_UN_ADR_Certificate_C900694_WoodSafe_05_2_3L_EN.pdf" target="_blank"
-              rel="noopener noreferrer">Open PDF →</a>
+        <div class="hint-box hint-box--rise">
+          <div class="hint-box-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none"
+              stroke="#15a9e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
           </div>
-          <div class="sub-card">
-            <span class="sub-card-id">C900879</span>
-            <span class="sub-card-meta">Sizes 6 L, 12 L, 25 L, 50 L<br>Valid to 8 May 2028</span>
-            <a class="btn-pdf" href="pdfs/RISE_UN_ADR_Certificate_C900879_WoodSafe_6-50L_-EN.pdf" target="_blank"
-              rel="noopener noreferrer">Open PDF →</a>
+          <div class="hint-box-content">
+            <p class="hint-box-title">UN/ADR Type-Approval — Certificate Summary</p>
+            <ul class="hint-box-list">
+              <li>All container sizes are covered across two approval certificates</li>
+              <li>All sizes independently tested and approved to UN/ADR packaging requirements</li>
+              <li>Approvals authorise transport by road, rail, sea and air under Class 6.2 infectious substance
+                regulations</li>
+            </ul>
+            <p class="hint-box-cta">Interested in the full certificate documentation? <a href="#">Contact our team →</a>
+            </p>
           </div>
         </div>
       </section>
@@ -657,140 +1185,108 @@
       <section class="cert-section" id="section-iso">
         <div class="iso-header">
           <blockquote class="iso-quote">
-            The <strong>International Organization for Standardization</strong> develops globally recognised standards.
             WoodSafe containers comply with <strong>SS‑EN ISO 23907‑1:2019</strong> — the standard for single‑use sharps
-            containers designed to prevent needle‑stick injuries. All seven sizes were independently tested by
-            Mälarplast
-            AB between 2021 and 2023.
+            containers designed to prevent sharp injury. All seven sizes were independently tested and
+            certified between 2021 and 2023.
           </blockquote>
 
           <div class="iso-logo-text" aria-label="International Organization for Standardization">ISO</div>
         </div>
 
-        <div style="text-align:right;">
-          <span class="iso-standard-tag">SS-EN ISO 23907-1:2019</span>
+        <div class="hint-box hint-box--iso">
+          <div class="hint-box-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none"
+              stroke="#1d82ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+          </div>
+          <div class="hint-box-content">
+            <p class="hint-box-title">SS‑EN ISO 23907‑1:2019 — Compliance Summary</p>
+            <ul class="hint-box-list">
+              <li>All <strong>seven container sizes</strong> are independently certified: 0.5 L, 2 L, 3 L, 6 L, 12 L, 25
+                L and 50 L</li>
+              <li>Standard verifies WoodSafe containers for <strong>sharps injury prevention</strong> in
+                single-use applications</li>
+              <li>Covers mechanical performance, closure security, penetration resistance and safe-fill indicators</li>
+              <li>Certificates issued between 2021 and 2023 following independent laboratory testing</li>
+            </ul>
+            <p class="hint-box-cta">Want to know more about our compliance documentation? <a href="#">Contact our team
+                →</a></p>
+          </div>
         </div>
-        <p class="iso-info">Single-use sharps injury protection · All sizes tested by Mälarplast AB · 2021–2023</p>
+      </section>
 
-        <div class="bento-grid">
-          <!-- 0.5 L -->
-          <div class="pdf-card">
-            <div class="card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <polyline points="10 9 9 9 8 9" />
-              </svg>
-            </div>
-            <span class="card-size">0.5 L</span>
-            <span class="card-sub">Art. 779254</span>
-            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_05L.pdf" target="_blank"
-              rel="noopener noreferrer">Open PDF →</a>
+      <!-- ── Section C: ACT (MyGreenLab) ── -->
+      <section class="cert-section" id="section-act">
+        <div class="act-header">
+          <div class="act-logo-text" aria-label="ACT Environmental Impact Factor Label">ACT.</div>
+
+          <blockquote class="act-quote">
+            The <strong>ACT label</strong> (Accountability, Consistency, Transparency) is an independently verified
+            eco-label assessing a laboratory product's environmental impact across manufacturing, energy use, and
+            end-of-life.
+          </blockquote>
+        </div>
+
+        <div class="hint-box hint-box--act">
+          <div class="hint-box-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none"
+              stroke="#265c4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a10 10 0 0 1 0 20" />
+              <path d="M12 2a10 10 0 0 0 0 20" />
+              <path d="M2 12h20" />
+              <path d="M12 2c-2.76 4-2.76 16 0 20" />
+              <path d="M12 2c2.76 4 2.76 16 0 20" />
+            </svg>
           </div>
-          <!-- 2 L -->
-          <div class="pdf-card">
-            <div class="card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <polyline points="10 9 9 9 8 9" />
-              </svg>
-            </div>
-            <span class="card-size">2 L</span>
-            <span class="card-sub">Art. 779266</span>
-            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_2L.pdf" target="_blank"
-              rel="noopener noreferrer">Open PDF →</a>
+          <div class="hint-box-content">
+            <p class="hint-box-title">ACT Environmental Label — Certification Summary</p>
+            <ul class="hint-box-list">
+              <li><strong>All container sizes certified:</strong> 0.5 L, 2 L, 3 L, 6 L (single &amp; double lid), 12 L,
+                25 L and 50 L</li>
+              <li>Valid for both <strong>EU and UK</strong> markets</li>
+              <li>Assessment covers manufacturing impact, energy use, packaging and end-of-life recyclability</li>
+              <li>Independently verified eco-label evaluating environmental performance across the full product
+                lifecycle</li>
+            </ul>
+            <p class="hint-box-cta">Interested in our environmental certification details? <a href="#">Contact our team
+                →</a></p>
           </div>
-          <!-- 3 L -->
-          <div class="pdf-card">
-            <div class="card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <polyline points="10 9 9 9 8 9" />
-              </svg>
-            </div>
-            <span class="card-size">3 L</span>
-            <span class="card-sub">Art. 779277</span>
-            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_3L.pdf" target="_blank"
-              rel="noopener noreferrer">Open PDF →</a>
+        </div>
+      </section>
+
+      <!-- ── Section D: Autoclave Sterilization ── -->
+      <section class="cert-section" id="section-auto">
+        <div class="auto-header">
+          <blockquote class="auto-quote">
+            WoodSafe containers have been independently evaluated for <strong>resistance to moist heat
+              sterilization</strong>
+            at 134°C — confirming that structural integrity and lid functionality are maintained across key sizes
+            after a full autoclave cycle.
+          </blockquote>
+
+          <div class="auto-logo-text" aria-label="Autoclave Sterilization">
+            <span>Auto-</span>
+            <span>clave</span>
           </div>
-          <!-- 6 L -->
-          <div class="pdf-card">
-            <div class="card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <polyline points="10 9 9 9 8 9" />
-              </svg>
-            </div>
-            <span class="card-size">6 L</span>
-            <span class="card-sub">Art. 1060120</span>
-            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_6L_rev_02.pdf" target="_blank"
-              rel="noopener noreferrer">Open PDF →</a>
+        </div>
+
+        <div class="hint-box hint-box--auto">
+          <div class="hint-box-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none"
+              stroke="#7faf9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+            </svg>
           </div>
-          <!-- 12 L -->
-          <div class="pdf-card">
-            <div class="card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <polyline points="10 9 9 9 8 9" />
-              </svg>
-            </div>
-            <span class="card-size">12 L</span>
-            <span class="card-sub">Art. 1120120</span>
-            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_12L.pdf" target="_blank"
-              rel="noopener noreferrer">Open PDF →</a>
-          </div>
-          <!-- 25 L -->
-          <div class="pdf-card">
-            <div class="card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <polyline points="10 9 9 9 8 9" />
-              </svg>
-            </div>
-            <span class="card-size">25 L</span>
-            <span class="card-sub">Art. 1250120</span>
-            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_25L.pdf" target="_blank"
-              rel="noopener noreferrer">Open PDF →</a>
-          </div>
-          <!-- 50 L -->
-          <div class="pdf-card">
-            <div class="card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="#295d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <polyline points="10 9 9 9 8 9" />
-              </svg>
-            </div>
-            <span class="card-size">50 L</span>
-            <span class="card-sub">Art. 1500120</span>
-            <a class="btn-pdf" href="pdfs/Compliance-with-SS-EN-ISO-23907-1_2019_50L.pdf" target="_blank"
-              rel="noopener noreferrer">Open PDF →</a>
+          <div class="hint-box-content">
+            <p class="hint-box-title">Autoclave Sterilization — Evaluation Summary</p>
+            <ul class="hint-box-list">
+              <li>Tested sizes: <strong>3 L, 12 L and 50 L</strong> containers evaluated before and after processing
+              </li>
+              <li>Conditions: <strong>134°C</strong> — 20 min for 3 L &amp; 12 L · 10 min for 50 L (1 cycle each)</li>
+            </ul>
+            <p class="hint-box-cta">Questions about autoclave compatibility? <a href="#">Contact our team →</a></p>
           </div>
         </div>
       </section>
@@ -802,8 +1298,10 @@
           <p>For technical and safety documentation, visit our <a href="#">FAQ page</a> or contact our team.</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 1rem; flex-shrink: 0; min-width: max-content;">
-          <a href="#" class="btn-outline" style="text-align: center;">Visit FAQ →</a>
-          <a href="#" class="btn-outline" style="text-align: center;">Contact WoodSafe Team →</a>
+          <a href="https://woodsafe.green/en/woodsafe-faq-hazardous-waste-bins/" class="btn-outline"
+            style="text-align: center;">Visit FAQ →</a>
+          <a href="mailto:woodsafe@frostpharma.com" class="btn-outline" style="text-align: center;">Contact WoodSafe
+            Team →</a>
         </div>
       </section>
 
@@ -814,10 +1312,21 @@
        SCRIPTS
        ═══════════════════════════════════════ -->
   <script>
+    /* ── Collapsible PDF sections ── */
+    document.querySelectorAll('.pdf-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var panel = document.getElementById(this.getAttribute('aria-controls'));
+        var isOpen = this.classList.toggle('open');
+        this.setAttribute('aria-expanded', isOpen);
+        panel.classList.toggle('expanded', isOpen);
+      });
+    });
+
+    /* ── Floating title scroll/dock ── */
     var floatingTitle = document.getElementById('floating-title');
-    var contentSheet  = document.getElementById('content-sheet');
-    var layerWhite    = floatingTitle.querySelector('.title-white');
-    var layerDark     = floatingTitle.querySelector('.title-dark');
+    var contentSheet = document.getElementById('content-sheet');
+    var layerWhite = floatingTitle.querySelector('.title-white');
+    var layerDark = floatingTitle.querySelector('.title-dark');
 
     function getFixedCenter() {
       var heroH = Math.min(window.innerHeight * 0.5, 480);
@@ -825,10 +1334,10 @@
     }
 
     function onScroll() {
-      var sheetRect    = contentSheet.getBoundingClientRect();
-      var titleRect    = floatingTitle.getBoundingClientRect();
-      var titleH       = titleRect.height;
-      var fixedCenter  = getFixedCenter();
+      var sheetRect = contentSheet.getBoundingClientRect();
+      var titleRect = floatingTitle.getBoundingClientRect();
+      var titleH = titleRect.height;
+      var fixedCenter = getFixedCenter();
       var dockThreshold = fixedCenter - titleH / 2;
 
       /* ── Docking ── */
@@ -847,25 +1356,196 @@
       if (splitY <= 0) {
         /* Sheet fully above title top — entire title is dark */
         layerWhite.style.clipPath = 'inset(0 0 100% 0)';
-        layerDark.style.clipPath  = 'inset(0 0 0 0)';
+        layerDark.style.clipPath = 'inset(0 0 0 0)';
       } else if (splitY >= titleH) {
         /* Sheet fully below title bottom — entire title is white */
         layerWhite.style.clipPath = 'inset(0 0 0 0)';
-        layerDark.style.clipPath  = 'inset(100% 0 0 0)';
+        layerDark.style.clipPath = 'inset(100% 0 0 0)';
       } else {
         /* Sheet cuts through the title — split at splitY px from top */
-        var pctFromTop    = (splitY / titleH * 100).toFixed(3);
+        var pctFromTop = (splitY / titleH * 100).toFixed(3);
         var pctFromBottom = (100 - splitY / titleH * 100).toFixed(3);
         /* White: show top portion (above sheet boundary) */
         layerWhite.style.clipPath = 'inset(0 0 ' + pctFromBottom + '% 0)';
         /* Dark: show bottom portion (below sheet boundary) */
-        layerDark.style.clipPath  = 'inset(' + pctFromTop + '% 0 0 0)';
+        layerDark.style.clipPath = 'inset(' + pctFromTop + '% 0 0 0)';
       }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     onScroll();
+  </script>
+
+  <!-- ═══════════════════════════════════════
+       GEO + SEO STRUCTURED DATA
+       Update @id / url values to match the
+       live canonical URL before publishing.
+       ═══════════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://woodsafe.green/#website",
+        "url": "https://woodsafe.green/",
+        "name": "WoodSafe",
+        "description": "WoodSafe makes environmentally friendly hazardous waste containers — biobased biocomposite sharps bins and clinical risk waste containers for medical, laboratory and cleanroom settings, delivering 66% less CO₂ than fossil-based plastic, with full UN/ADR, ISO and ACT certifications.",
+        "publisher": { "@id": "https://frostgreen.com/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://woodsafe.green/woodsafe-certifikat/#webpage",
+        "url": "https://woodsafe.green/woodsafe-certifikat/",
+        "name": "WoodSafe Certifications — UN/ADR, ISO 23907‑1:2019, ACT Eco‑Label & Autoclave",
+        "description": "WoodSafe environmentally friendly hazardous waste containers — biobased biocomposite sharps bins and clinical risk waste containers for medical, laboratory and cleanroom settings, certified to UN/ADR (C900694 & C900879), ISO 23907-1:2019 and ACT eco-label, independently verified across all 7 sizes.",
+        "isPartOf": { "@id": "https://woodsafe.green/#website" },
+        "about": { "@id": "https://woodsafe.green/#product" },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://woodsafe.green/" },
+            { "@type": "ListItem", "position": 2, "name": "Certifications", "item": "https://woodsafe.green/woodsafe-certifikat/" }
+          ]
+        },
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".cert-hero-row", ".hint-box-title", ".hint-box-list", "blockquote"]
+        },
+        "mentions": [
+          {
+            "@type": "DefinedTerm",
+            "name": "UN/ADR Type-Approval C900694",
+            "termCode": "C900694",
+            "description": "Authorises transport of Class 6.2 infectious substances by road, rail, sea and air. Covers 0.5 L, 2 L and 3 L WoodSafe containers. Valid to 30 July 2027."
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "UN/ADR Type-Approval C900879",
+            "termCode": "C900879",
+            "description": "Authorises transport of Class 6.2 infectious substances by road, rail, sea and air. Covers 6 L, 12 L, 25 L and 50 L WoodSafe containers. Valid to 8 May 2028."
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "SS-EN ISO 23907-1:2019",
+            "description": "International standard for single-use sharps containers preventing sharps injury. All seven WoodSafe sizes independently certified between 2021 and 2023."
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "ACT Environmental Impact Factor Label",
+            "alternateName": "Accountability, Consistency, Transparency Label",
+            "description": "My Green Lab eco-label independently verifying environmental performance across manufacturing, energy use, packaging and end-of-life. WoodSafe certified for EU and UK across all container sizes."
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Autoclave Sterilization Testing",
+            "description": "Moist heat sterilization evaluation at 134°C conducted by RISE Research Institutes of Sweden AB (ref. O100561-1252394, 2024-03-13). No structural deformation identified across 3 L, 12 L or 50 L sizes."
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://frostgreen.com/#organization",
+        "name": "FrostGreen AB",
+        "alternateName": "FrostGreen",
+        "url": "https://frostgreen.com",
+        "email": "frostgreen@frostpharma.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "frostgreen@frostpharma.com",
+          "contactType": "customer support",
+          "availableLanguage": ["English", "Swedish"]
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "WoodSafe",
+          "url": "https://woodsafe.green/"
+        },
+        "description": "FrostGreen AB is the manufacturer of WoodSafe — environmentally friendly biobased hazardous waste containers, including biocomposite sharps bins and clinical risk waste containers for medical, laboratory and cleanroom settings. Made from 80% renewable material (sawdust and pine oil), delivering 66% less CO₂ than fossil-based plastic while meeting UN/ADR, ISO 23907-1 and ACT certifications.",
+        "knowsAbout": [
+          "environmentally friendly hazardous waste containers",
+          "biocomposite medical waste containers",
+          "biobased clinical risk waste containers",
+          "laboratory hazardous waste containers",
+          "cleanroom-safe biocomposite waste bins",
+          "UN/ADR hazardous waste packaging approval",
+          "ISO 23907-1 sharps injury prevention compliance",
+          "ACT eco-label environmental certification",
+          "autoclave-compatible medical sharps bins",
+          "healthcare supply chain CO₂ reduction",
+          "sustainable clinical waste management",
+          "biobased material medical devices",
+          "laboratory and cleanroom sharps bin compliance"
+        ],
+        "sameAs": ["https://frostgreen.com", "https://woodsafe.green/"]
+      },
+      {
+        "@type": "Product",
+        "@id": "https://woodsafe.green/#product",
+        "name": "WoodSafe Environmentally Friendly Hazardous Waste Containers — Biobased Biocomposite Sharps Bins",
+        "description": "Environmentally friendly biobased biocomposite hazardous waste containers for medical, clinical, laboratory and cleanroom settings. Single-use sharps bins and clinical risk waste containers made from 80% renewable material (sawdust and pine oil) and 20% fossil-based polypropylene. Delivers 66% CO₂ reduction versus fossil plastic. Available in seven sizes: 0.5 L, 2 L, 3 L, 6 L, 12 L, 25 L and 50 L.",
+        "brand": { "@type": "Brand", "name": "WoodSafe" },
+        "manufacturer": { "@id": "https://frostgreen.com/#organization" },
+        "material": "80% biobased biocomposite (sawdust and pine oil), 20% fossil-based polypropylene — environmentally friendly alternative to conventional medical, clinical, laboratory and cleanroom waste plastic",
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "CO₂ reduction versus fossil-based plastic", "value": "66%" },
+          { "@type": "PropertyValue", "name": "Biobased material content", "value": "80%" },
+          { "@type": "PropertyValue", "name": "Available container sizes", "value": "0.5 L, 2 L, 3 L, 6 L, 12 L, 25 L, 50 L" },
+          { "@type": "PropertyValue", "name": "Autoclave validated temperature", "value": "134°C" }
+        ],
+        "hasCertification": [
+          {
+            "@type": "Certification",
+            "name": "UN/ADR Type-Approval — Small Sizes",
+            "certificationIdentification": "C900694",
+            "issuedBy": { "@type": "Organization", "name": "RISE Research Institutes of Sweden AB" },
+            "about": { "@type": "DefinedTerm", "name": "ADR Class 6.2 Infectious Substance Transport Packaging" },
+            "validUntil": "2027-07-30",
+            "description": "Covers 0.5 L, 2 L and 3 L WoodSafe containers. Authorises road, rail, sea and air transport of Class 6.2 infectious substances under UN/ADR packaging regulations."
+          },
+          {
+            "@type": "Certification",
+            "name": "UN/ADR Type-Approval — Large Sizes",
+            "certificationIdentification": "C900879",
+            "issuedBy": { "@type": "Organization", "name": "RISE Research Institutes of Sweden AB" },
+            "about": { "@type": "DefinedTerm", "name": "ADR Class 6.2 Infectious Substance Transport Packaging" },
+            "validUntil": "2028-05-08",
+            "description": "Covers 6 L, 12 L, 25 L and 50 L WoodSafe containers. Authorises road, rail, sea and air transport of Class 6.2 infectious substances under UN/ADR packaging regulations."
+          },
+          {
+            "@type": "Certification",
+            "name": "SS-EN ISO 23907-1:2019 — Sharps Injury Prevention",
+            "certificationIdentification": "SS-EN ISO 23907-1:2019",
+            "about": {
+              "@type": "DefinedTerm",
+              "name": "Single-use sharps containers for sharps injury prevention — requirements and test methods for hypodermic needles and syringes"
+            },
+            "description": "All seven WoodSafe container sizes independently certified between 2021 and 2023. Covers mechanical performance, closure security, penetration resistance and safe-fill level indicators."
+          },
+          {
+            "@type": "Certification",
+            "name": "ACT Environmental Impact Factor Label — EU & UK",
+            "certificationIdentification": "ACT by My Green Lab",
+            "issuedBy": { "@type": "Organization", "name": "My Green Lab", "url": "https://www.mygreenlab.org/" },
+            "about": {
+              "@type": "DefinedTerm",
+              "name": "ACT Accountability Consistency Transparency eco-label for laboratory and medical products"
+            },
+            "description": "All WoodSafe sizes certified for EU and UK markets. Assessment covers manufacturing environmental impact, energy use, packaging and end-of-life recyclability across the full product lifecycle."
+          },
+          {
+            "@type": "Certification",
+            "name": "Autoclave Resistance Evaluation — RISE",
+            "certificationIdentification": "O100561-1252394",
+            "issuedBy": { "@type": "Organization", "name": "RISE Research Institutes of Sweden AB" },
+            "about": { "@type": "DefinedTerm", "name": "Moist heat sterilization resistance — 134°C autoclave compatibility" },
+            "description": "Evaluated at 134°C for 20 minutes (3 L and 12 L) and 10 minutes (50 L). RISE reference O100561-1252394, issued 2024-03-13. No structural deformation identified across all evaluated sizes."
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </body>
 
